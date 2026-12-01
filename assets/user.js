@@ -4,6 +4,22 @@
   const { api, $, formatPhone, copyText, setBusy, toast } = window.OkIn;
 
   const STORE_KEY = "okin:result";
+  const DEVICE_KEY = "okin:device";
+
+  // 기기 식별자: 응답이 유실되어 재시도해도 같은 기기에는 같은 결과를 돌려받게 한다.
+  function deviceId() {
+    try {
+      let id = localStorage.getItem(DEVICE_KEY);
+      if (!id) {
+        id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+          : Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+        localStorage.setItem(DEVICE_KEY, id);
+      }
+      return id;
+    } catch (e) {
+      return "";
+    }
+  }
   const els = {
     title: $("#title"), lead: $("#lead"),
     formCard: $("#formCard"), resultCard: $("#resultCard"), closedCard: $("#closedCard"),
@@ -103,7 +119,7 @@
       return;
     }
     setBusy(els.submit, true, "확인 중…");
-    const res = await api("verify", { name: name, phone: phone });
+    const res = await api("verify", { name: name, phone: phone, deviceId: deviceId() });
     setBusy(els.submit, false);
 
     if (!res.ok) {

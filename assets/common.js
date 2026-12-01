@@ -2,11 +2,15 @@
 (function () {
   "use strict";
 
-  async function api(action, payload) {
-    const url = window.OKIN_API;
-    if (!url) return { ok: false, error: "NO_API" };
+  // 서버 과부하 시 자동 재시도 대상 (읽기·멱등 요청만)
+  const RETRYABLE = { info: 3, verify: 3 };
+  const RETRY_ERRORS = { NETWORK: 1, SERVER: 1 };
+
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  async function callOnce(action, payload) {
     try {
-      const res = await fetch(url, {
+      const res = await fetch(window.OKIN_API, {
         method: "POST",
         // text/plain → CORS preflight 없이 전송 (Apps Script 웹앱 제약)
         headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -17,6 +21,19 @@
     } catch (e) {
       return { ok: false, error: "NETWORK" };
     }
+  }
+
+  async function api(action, payload) {
+    if (!window.OKIN_API) return { ok: false, error: "NO_API" };
+    const tries = RETRYABLE[action] || 1;
+    let res;
+    for (let i = 0; i < tries; i++) {
+      res = await callOnce(action, payload);
+      if (res.ok || !RETRY_ERRORS[res.error] || i === tries - 1) return res;
+      // 지터를 둔 백오프: 동시에 재시도하며 다시 몰리지 않도록 분산
+      await sleep(600 * (i + 1) + Math.random() * 900);
+    }
+    return res;
   }
 
   function $(sel, root) { return (root || document).querySelector(sel); }
