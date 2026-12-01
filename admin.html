@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2712%27 fill=%27%23171717%27/%3E%3C/svg%3E">
+  <title>운영자 · Ok-In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="frame">
+    <header class="nav">
+      <a class="wordmark" href="admin.html"><i></i>Ok-In</a>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="tag">Admin</span>
+        <button class="btn ghost sm" id="logout" type="button" hidden>로그아웃</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- 로그인 -->
+      <section id="loginView">
+        <div class="hero left">
+          <p class="eyebrow">운영자 전용</p>
+          <h1>로그인</h1>
+        </div>
+        <div class="stack">
+          <form class="card" id="loginForm" autocomplete="off">
+            <label class="field">
+              <span>비밀번호</span>
+              <input class="input" id="pw" type="password" autocomplete="current-password" placeholder="관리자 비밀번호">
+            </label>
+            <button class="btn primary block" id="loginBtn" type="submit">로그인</button>
+            <div class="msg error" id="loginErr" role="alert" hidden></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 관리 -->
+      <section id="appView" hidden>
+        <div class="hero left">
+          <p class="eyebrow">Dashboard</p>
+          <h1 id="appTitle">운영 메뉴</h1>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" id="tabStatus" aria-selected="true" data-tab="status">인증 현황</button>
+          <button class="tab" role="tab" id="tabRegister" aria-selected="false" data-tab="register">오프 등록</button>
+        </div>
+
+        <!-- ② 인증 현황 -->
+        <div id="paneStatus">
+          <div class="card" id="statCard">
+            <div class="stat">
+              <div>
+                <p class="eyebrow" style="margin-bottom:4px">현재 오프</p>
+                <h2 id="evName">-</h2>
+              </div>
+              <div class="num"><span id="vCount">0</span> <small>/ <span id="tCount">0</span> 명 인증</small></div>
+            </div>
+            <div class="bar"><i id="bar" style="width:0"></i></div>
+            <div class="meta" id="evLink"></div>
+          </div>
+
+          <div class="toolbar">
+            <div class="seg" id="filter" role="group" aria-label="필터">
+              <button type="button" data-f="all" aria-pressed="true">전체</button>
+              <button type="button" data-f="no" aria-pressed="false">미인증</button>
+              <button type="button" data-f="yes" aria-pressed="false">인증</button>
+            </div>
+            <div class="grp">
+              <button class="btn ghost sm" id="copyNo" type="button">미인증자 복사</button>
+              <button class="btn ghost sm" id="refresh" type="button">새로고침</button>
+            </div>
+          </div>
+
+          <ul class="list" id="list"></ul>
+
+          <div style="margin-top:24px;text-align:right">
+            <button class="btn danger sm" id="clearEvent" type="button">오프 데이터 삭제</button>
+          </div>
+        </div>
+
+        <!-- ① 오프 등록 -->
+        <div id="paneRegister" hidden>
+          <div class="card">
+            <label class="field">
+              <span>오프명</span>
+              <input class="input" id="rName" type="text" placeholder="예) 12월 정모" maxlength="60">
+            </label>
+            <label class="field">
+              <span>단톡방 링크</span>
+              <input class="input" id="rLink" type="url" inputmode="url" placeholder="https://open.kakao.com/o/..." autocapitalize="off">
+            </label>
+            <label class="field" style="margin-bottom:0">
+              <span>참석자 (닉네임 / 이름 / 전화번호)</span>
+              <textarea class="textarea" id="rText" spellcheck="false" placeholder="구글시트에서 닉네임·이름·전화번호 열을 복사해 그대로 붙여넣으세요.&#10;&#10;예)&#10;옥수수	김철수	010-1234-5678&#10;하늘	이영희	01098765432"></textarea>
+              <small>열 순서는 닉네임, 이름, 전화번호입니다. 헤더 행이 있어도 자동으로 건너뜁니다. 탭·쉼표·공백 구분을 모두 읽습니다.</small>
+            </label>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:16px">
+            <button class="btn ghost" id="previewBtn" type="button">미리보기</button>
+            <button class="btn primary" id="registerBtn" type="button" disabled>등록하기</button>
+          </div>
+          <div class="msg error" id="regErr" role="alert" hidden></div>
+
+          <div id="preview" hidden>
+            <div class="chips" id="chips"></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>#</th><th>닉네임</th><th>이름</th><th>전화번호</th><th>상태</th></tr></thead>
+                <tbody id="pBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">운영자 전용 페이지입니다.</footer>
+  </div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>

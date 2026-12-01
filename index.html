@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2712%27 fill=%27%23171717%27/%3E%3C/svg%3E">
+  <title>참석 인증 · Ok-In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="frame">
+    <header class="nav">
+      <a class="wordmark" href="./"><i></i>Ok-In</a>
+      <span class="tag">Offline Meetup</span>
+    </header>
+
+    <main class="main">
+      <section class="hero">
+        <div class="mesh" aria-hidden="true"></div>
+        <p class="eyebrow">참석 인증</p>
+        <h1 id="title">불러오는 중…</h1>
+        <p class="lead" id="lead"></p>
+      </section>
+
+      <div class="stack">
+        <!-- 인증 폼 -->
+        <section class="card" id="formCard" hidden>
+          <form id="form" autocomplete="off" novalidate>
+            <label class="field">
+              <span>이름</span>
+              <input class="input" id="name" name="name" type="text" inputmode="text" autocomplete="off" placeholder="신청서에 적은 이름" maxlength="30">
+            </label>
+            <label class="field">
+              <span>전화번호</span>
+              <input class="input" id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="off" placeholder="010-0000-0000" maxlength="13">
+              <small>신청서에 적은 번호와 동일하게 입력해주세요.</small>
+            </label>
+            <button class="btn primary pill block" id="submit" type="submit">인증하기</button>
+            <div class="msg error" id="error" role="alert" hidden></div>
+          </form>
+        </section>
+
+        <!-- 인증 결과 -->
+        <section class="card" id="resultCard" hidden>
+          <p class="eyebrow" style="margin-bottom:8px">인증 완료</p>
+          <h2 id="rEvent"></h2>
+          <dl class="kv">
+            <dt>닉네임</dt><dd id="rNick"></dd>
+            <dt>링크</dt><dd id="rLink"></dd>
+          </dl>
+          <div class="actions">
+            <a class="btn primary pill block" id="rGo" href="#" target="_blank" rel="noopener noreferrer">단톡방 입장하기</a>
+            <button class="btn ghost pill block" id="rCopy" type="button">링크 복사</button>
+          </div>
+          <p class="note">인증은 1회만 가능합니다. 입장에 문제가 있다면 운영자에게 문의해 인증 해제를 요청해주세요.<br>이 기기에서는 다시 접속해도 이 화면이 유지됩니다.</p>
+          <p class="note"><a href="#" id="rForget" style="color:inherit">이 기기에서 인증 정보 지우기</a></p>
+        </section>
+
+        <!-- 접수 없음 / 설정 오류 -->
+        <section class="card" id="closedCard" hidden>
+          <h2 id="cTitle">현재 진행 중인 오프가 없습니다</h2>
+          <p class="lead" style="margin:8px 0 0" id="cText">공지를 확인해주세요.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="foot">
+      입력하신 정보는 참석 확인 용도로만 사용되며,<br>오프 종료 후 파기됩니다.
+    </footer>
+  </div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/user.js"></script>
+</body>
+</html>
